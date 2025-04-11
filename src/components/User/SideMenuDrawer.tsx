@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import BannerModal from './BannerModal'
 import StoreNameModal from './StoreNameModal'
-
+import Link from 'next/link'
 interface SideMenuDrawerProps {
   onClose: () => void
   initialStore?: {
@@ -110,14 +110,8 @@ export default function SideMenuDrawer({
                 <Type size={16} />
                 Cambiar nombre de la tienda
               </button>
-              <button className="flex items-center gap-2 text-sm text-gray-500 hover:border-b hover:border-gray-500 px-2 py-1 transition">
-                <Clock size={16} />
-                Agregar horario de trabajo
-              </button>
-              <button className="flex items-center gap-2 text-sm text-gray-500 hover:border-b hover:border-gray-500 px-2 py-1 transition">
-                <CalendarDays size={16} />
-                Agregar días de trabajo
-              </button>
+              
+             
             </div>
           )}
 

@@ -1,24 +1,18 @@
 'use client'
 
+import { Turn } from '@/lib/types'
 import { Clock, Phone } from 'lucide-react'
-import { useRouter } from 'next/navigation'
-import { Turn } from '@/lib/types' 
 
 interface TurnItemProps {
   turn: Turn
+  onClick: () => void
 }
 
-export default function TurnItem({ turn }: TurnItemProps) {
-  const router = useRouter()
-
-  const handleClick = () => {
-    router.push(`/user/turns/${turn.id}`)
-  }
-
+export default function TurnItem({ turn, onClick }: TurnItemProps) {
   return (
     <div
-      onClick={handleClick}
-      className={`cursor-pointer bg-white p-3 rounded-lg shadow flex items-center justify-between hover:bg-gray-50 transition ${
+      onClick={onClick}
+      className={`cursor-pointer bg-white p-3 rounded-lg shadow flex items-center justify-between hover:bg-gray-100 transition ${
         turn.status === 'cancelado' ? 'opacity-50 line-through' : ''
       }`}
     >
@@ -30,6 +24,7 @@ export default function TurnItem({ turn }: TurnItemProps) {
           {turn.time}
         </div>
       </div>
+
       <div className="flex items-center gap-2">
         {turn.phone && (
           <a

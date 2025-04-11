@@ -6,7 +6,7 @@ const layout = ({children}:{children:React.ReactNode}) => {
   return (
     <div className='flex min-h-screen bg-amber-100'>
         <Sidebar />
-        <div className='flex flex-col flex-1'>
+        <div className='flex flex-col '>
         <Topbar/>
         <main className='p-6'>{children}</main>
         </div>

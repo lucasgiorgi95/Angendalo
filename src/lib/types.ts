@@ -6,5 +6,6 @@ export type Turn = {
     service: string
     status: 'pendiente' | 'confirmado' | 'cancelado'
     phone?: string
+    note?: string
   }
   

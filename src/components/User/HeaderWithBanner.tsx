@@ -14,9 +14,10 @@ type Props = {
     name: string
     banner_url: string
   }
+  onOpenMenu?: () => void
 }
 
-export default function HeaderWithBanner({ initialStore }: Props) {
+export default function HeaderWithBanner({ initialStore, onOpenMenu }: Props) {
   const [banner, setBanner] = useState(initialStore?.banner_url || '/default-banner.jpg')
   const [storeName, setStoreName] = useState(initialStore?.name || 'Mi Tienda')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -63,12 +64,18 @@ export default function HeaderWithBanner({ initialStore }: Props) {
         {storeName}
       </div>
 
-      <div className="absolute bg-white/80 px-2 rounded-md shadow-md text-sm text-black top-3 right-3 z-10">
-        <button className="text-black" onClick={() => setMenuOpen(true)}>
-          <Menu size={28} />
-        </button>
-      </div>
-
+      {menuOpen && (
+        <SideMenuDrawer
+          onClose={() => setMenuOpen(false)}
+          initialStore={{
+            id: storeId,
+            name: storeName,
+            banner_url: banner,
+          }}
+          onUpdateName={(name) => setStoreName(name)}
+          onUpdateBanner={(url) => setBanner(url)}
+        />
+      )}
       <button
         onClick={() => {
           if (!bannerChanged) setShowBannerModal(true)
@@ -82,18 +89,6 @@ export default function HeaderWithBanner({ initialStore }: Props) {
         Cambiar banner
       </button>
 
-      {menuOpen && (
-        <SideMenuDrawer
-          onClose={() => setMenuOpen(false)}
-          initialStore={{
-            id: storeId,
-            name: storeName,
-            banner_url: banner,
-          }}
-          onUpdateName={(name) => setStoreName(name)}
-          onUpdateBanner={(url) => setBanner(url)}
-        />
-      )}
 
       {showBannerModal && (
         <BannerModal

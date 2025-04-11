@@ -1,11 +1,22 @@
 'use client'
 
 import { useState } from 'react'
-import { format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, addDays, isSameMonth, isSameDay } from 'date-fns'
-import es from 'date-fns/locale/es'
+import {
+  format,
+  startOfMonth,
+  endOfMonth,
+  startOfWeek,
+  endOfWeek,
+  addDays,
+  isSameMonth,
+  isSameDay,
+  subMonths,
+  addMonths,
+} from 'date-fns'
+import { es } from 'date-fns/locale'
 
 interface Turn {
-  date: string 
+  date: string
   label?: string
 }
 
@@ -17,8 +28,8 @@ interface Props {
 export default function CalendarView({ turns = [], onSelectDate }: Props) {
   const [currentMonth, setCurrentMonth] = useState(new Date())
 
-  const startDate = startOfWeek(startOfMonth(currentMonth), { locale: es })
-  const endDate = endOfWeek(endOfMonth(currentMonth), { locale: es })
+  const startDate = startOfWeek(startOfMonth(currentMonth), { weekStartsOn: 1 })
+  const endDate = endOfWeek(endOfMonth(currentMonth), { weekStartsOn: 1 })
 
   const days: JSX.Element[] = []
   let day = startDate
@@ -49,7 +60,7 @@ export default function CalendarView({ turns = [], onSelectDate }: Props) {
     <div className="mt-4">
       <div className="flex justify-between items-center mb-2">
         <button
-          onClick={() => setCurrentMonth(prev => addDays(prev, -30))}
+          onClick={() => setCurrentMonth(prev => subMonths(prev, 1))}
           className="text-sm text-gray-500 hover:underline"
         >
           ← Anterior
@@ -58,7 +69,7 @@ export default function CalendarView({ turns = [], onSelectDate }: Props) {
           {format(currentMonth, 'MMMM yyyy', { locale: es })}
         </h3>
         <button
-          onClick={() => setCurrentMonth(prev => addDays(prev, 30))}
+          onClick={() => setCurrentMonth(prev => addMonths(prev, 1))}
           className="text-sm text-gray-500 hover:underline"
         >
           Siguiente →
@@ -71,9 +82,7 @@ export default function CalendarView({ turns = [], onSelectDate }: Props) {
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-2 mt-1">
-        {days}
-      </div>
+      <div className="grid grid-cols-7 gap-2 mt-1">{days}</div>
     </div>
   )
 }
