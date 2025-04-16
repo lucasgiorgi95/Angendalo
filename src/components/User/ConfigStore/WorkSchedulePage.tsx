@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from 'react'
 import WorkDaysEditor from './WorkDaysEditor'
-import Link from 'next/link'
+
 
 export default function WorkSchedulePage() {
   const [workDays, setWorkDays] = useState<string[]>([])
   const [startTime, setStartTime] = useState('09:00')
   const [endTime, setEndTime] = useState('18:00')
 
-  const storeId = 1 // podrías pasarlo como prop si es necesario
+  const storeId = 1 
 
   const handleSave = async () => {
     const res = await fetch('/api/store/schedule', {

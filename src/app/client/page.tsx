@@ -22,7 +22,7 @@ export default function ClientPage() {
   const [selectedTurn, setSelectedTurn] = useState<any>(null)
   const [turns, setTurns] = useState<any[]>([])
 
-  const services = ['Corte', 'Color', 'Peinado'] // podés cargarlo desde el backend
+  const services = ['Corte', 'Color', 'Peinado'] 
 
   const getTimesForServiceAndDate = () => {
     return ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30']
