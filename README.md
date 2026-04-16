@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Angendalo
 
-## Getting Started
+> PWA para gestión de negocios y reserva de turnos online.
 
-First, run the development server:
+⚠️ **Proyecto en desarrollo activo** — funcionalidades core implementadas, nuevas features en progreso.
+
+---
+
+## ¿Qué es?
+
+Angendalo permite a cualquier negocio (peluquería, consultorio, estudio, etc.) crear su perfil digital y recibir turnos online sin intermediarios.
+
+**Vista del negocio (dueño):**
+- Registro con foto de perfil, nombre y descripción
+- Configuración de horarios de atención
+- Alta, edición y eliminación de servicios
+- Panel de turnos recibidos
+
+**Vista del cliente (usuario):**
+- Búsqueda y visualización de negocios
+- Consulta de servicios y disponibilidad
+- Solicitud de turnos online
+
+---
+
+## Stack
+
+| Capa | Tecnología |
+|------|-----------|
+| Frontend | React · TypeScript · Tailwind CSS |
+| Framework | Next.js (App Router) |
+| Backend | Node.js · Express |
+| Base de datos | PostgreSQL |
+| Deploy | — (local / en progreso) |
+
+---
+
+## Instalación local
 
 ```bash
+# Clonar el repositorio
+git clone https://github.com/lucasgiorgi95/angendalo.git
+cd angendalo
+
+# Instalar dependencias
+npm install
+
+# Variables de entorno
+cp .env.example .env
+# Completar con tus credenciales de PostgreSQL
+
+# Correr en desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Roadmap
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [x] Autenticación y roles (dueño / usuario)
+- [x] CRUD de servicios y horarios
+- [x] Solicitud de turnos
+- [ ] Notificaciones por email
+- [ ] Deploy en Vercel + Railway
+- [ ] Panel de métricas para el negocio
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Autor
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Lucas Giorgi** · [LinkedIn](https://linkedin.com/in/giorgilucas) · [GitHub](https://github.com/lucasgiorgi95)
